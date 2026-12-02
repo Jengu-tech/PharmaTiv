@@ -1,18 +1,6 @@
+import { useId, useState } from 'react'
 import hospitalPhoto from '../assets/hopital-tivaouane.webp'
 import { IS_DEMO } from '../config.js'
-
-const services = [
-  {
-    badge: 'SÉCURITÉ',
-    category: 'Sécurité publique',
-    title: 'Police Centrale',
-    description: 'Interventions de sécurité, maintien de l’ordre et appui aux secours.',
-    numbers: [
-      { display: '17', tel: '17' },
-      { display: '33 955 11 17', tel: '+221339551117' },
-    ],
-  },
-]
 
 const healthCenters = [
   {
@@ -83,8 +71,20 @@ const IconPin = () => (
     <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z" /><circle cx="12" cy="10" r="3" />
   </svg>
 )
+const IconChevron = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+)
 
 export default function Urgences() {
+  const [openAidIndex, setOpenAidIndex] = useState(null)
+  const aidId = useId()
+
+  const toggleAid = (index) => {
+    setOpenAidIndex((current) => (current === index ? null : index))
+  }
+
   return (
     <div className="urgences-page">
       <div className="urgences-container">
@@ -105,33 +105,6 @@ export default function Urgences() {
           <div className="urgent-banner-actions">
             <a className="urgent-call white" href="tel:1515"><IconPhone /> SAMU : 15 15</a>
             <a className="urgent-call amber" href="tel:18"><IconPhone /> Pompiers : 18</a>
-          </div>
-        </section>
-
-        <section className="urgences-section" aria-labelledby="services-title">
-          <div className="section-heading">
-            <h2 id="services-title">Services de secours d’urgence</h2>
-            <p>Numéros directs, disponibles 24h/24.</p>
-          </div>
-          <div className="services-grid">
-            {services.map((item) => (
-              <article className="service-card" key={item.badge}>
-                <div className="service-top">
-                  <span className="service-badge">{item.badge}</span>
-                  <span className="service-category">{item.category}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <div className="service-numbers">
-                  {item.numbers.map((number) => (
-                    <span key={number.tel}>{number.display}</span>
-                  ))}
-                </div>
-                <a className="service-call" href={`tel:${item.numbers[0].tel}`}>
-                  <IconPhone /> Appeler
-                </a>
-              </article>
-            ))}
           </div>
         </section>
 
@@ -214,14 +187,41 @@ export default function Urgences() {
             <p>Trois fiches réflexes à connaître.</p>
           </div>
           <div className="aid-grid">
-            {firstAid.map((aid) => (
-              <article className="aid-card" key={aid.title}>
-                <h3>{aid.title}</h3>
-                <div className="aid-box aid-dont"><strong>À NE PAS FAIRE</strong><p>{aid.dont}</p></div>
-                <div className="aid-box aid-do"><strong>À FAIRE IMMÉDIATEMENT</strong><p>{aid.do}</p></div>
-                <p className="aid-conduct"><strong>Conduite à tenir :</strong> {aid.conduct}</p>
-              </article>
-            ))}
+            {firstAid.map((aid, index) => {
+              const isOpen = openAidIndex === index
+              const toggleId = `${aidId}-${index}-toggle`
+              const panelId = `${aidId}-${index}-panel`
+              return (
+                <article className={`aid-card${isOpen ? ' is-open' : ''}`} key={aid.title}>
+                  <h3>
+                    <button
+                      type="button"
+                      className="aid-toggle"
+                      id={toggleId}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleAid(index)}
+                    >
+                      <span>{aid.title}</span>
+                      <span className="aid-chevron" aria-hidden="true"><IconChevron /></span>
+                    </button>
+                  </h3>
+                  <div
+                    className="aid-panel"
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={toggleId}
+                    aria-hidden={!isOpen}
+                  >
+                    <div className="aid-panel-inner">
+                      <div className="aid-box aid-dont"><strong>À NE PAS FAIRE</strong><p>{aid.dont}</p></div>
+                      <div className="aid-box aid-do"><strong>À FAIRE IMMÉDIATEMENT</strong><p>{aid.do}</p></div>
+                      <p className="aid-conduct"><strong>Conduite à tenir :</strong> {aid.conduct}</p>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </section>
 
