@@ -28,19 +28,21 @@
 
 ## État actuel
 
-- **Dernière mise à jour** : 2026-12-02 15:15
-- **Statut global** : Accordéons Urgences commités
-- **Branche** : `staging`
-- **Dernier commit connu** : `17d22b8 feat: accordéons pour les premiers secours et suppression du bloc Police`
-- **Phase 1** : commitée — migration Google Maps vers Leaflet
-- **Phase 2** : bloquée — révocation Google (accès/API/key à clarifier ou rétablir avant reprise)
-- **Modification en cours** : aucune — validation utilisateur reçue
+- **Dernière mise à jour** : 2026-12-02 15:24
+- **Statut global** : v1.0 déployée en production — projet clôturé
+- **Branche** : `main` (production)
+- **Dernier commit connu** : commit de clôture v1.0 — voir `git log -1`
+- **Phase 1** : ✅ TERMINÉE — migration Google Maps vers Leaflet/OpenStreetMap
+- **Phase 2** : ✅ TERMINÉE — migration validée et déployée ; révocation Google non bloquante
+- **Phase 3** : ✅ TERMINÉE — page Urgences finalisée (accordéons, suppression Police)
+- **Production v1.0** : ✅ EN LIGNE
+- **Modification en cours** : aucune — projet clôturé
 
 ---
 
 ## 🔄 En cours
 
-(vide)
+Aucune — projet clôturé, v1.0 en production.
 
 ---
 
@@ -59,19 +61,33 @@
 - 2026-12-02 14:36 — Page Urgences : suppression du bloc « Services de secours d’urgence » (contenait uniquement Police Centrale), puis première approche avec boutons et modale, remplacée à 14:55 par des accordéons.
 - 2026-12-02 14:55 — Fiches de premiers secours transformées en accordéons : titres cliquables, chevron animé, `aria-expanded`/`aria-controls`, contenu replié avec transition `max-height`, une seule fiche ouverte à la fois. Tokens `--red`, `--red-dark`, `--red-light` conservés. `npm run build` réussi ; tests navigateur : bloc Police absent, 3 accordéons fermés par défaut, ouverture/fermeture, bascule entre fiches et contenu accessible OK.
 - 2026-12-02 15:15 — Validation utilisateur reçue ; commit `17d22b8 feat: accordéons pour les premiers secours et suppression du bloc Police` sur `staging`.
+- 2026-12-02 15:24 — Clôture v1.0 : toutes les phases terminées, application déployée en production sur `main`.
 
 ---
 
 ## 🕐 Prochaine action immédiate
 
-- Traiter la dette npm dans une tâche dédiée.
-- Ne pas démarrer la Phase 2 tant que le blocage lié à la révocation Google n'est pas levé.
+- Aucune action bloquante : v1.0 est en production.
+- Priorité de maintenance : corriger les 4 vulnérabilités npm signalées par `npm audit`.
+- Planifier la v1.1 à partir de la section « Maintenance future ».
 
 ---
 
-## ⚠️ Dette technique
+## 🔧 Maintenance future
 
-- 2026-12-02 — `npm audit` signale 4 vulnérabilités modérées ; à analyser et corriger dans une tâche dédiée (sans `npm audit fix --force`).
+### Dette technique
+- Corriger les 4 vulnérabilités modérées signalées par `npm audit` (sans `npm audit fix --force`).
+- Ajouter les scripts `lint` et `typecheck` absents, puis les intégrer à une CI.
+- Passer la CSP de `Content-Security-Policy-Report-Only` à un mode bloquant après validation en production.
+- Ajouter une couverture de tests automatisés (unitaire, composants, E2E).
+
+### Améliorations envisagées (v1.1+)
+- Brancher Supabase avec RLS et remplacer les données de démonstration par les données officielles.
+- Compléter et vérifier les informations des pharmacies de garde, centres de santé et hôpital.
+- Faire valider les libellés wolof par un locuteur natif avant publication.
+- Réaliser un audit d’accessibilité complet (clavier, contraste, lecteurs d’écran, mobile).
+- Mettre en place un suivi d’erreurs et des métriques respectueuses de la vie privée.
+- Améliorer la stratégie de cache/PWA et les performances de chargement de la carte.
 
 ---
 
@@ -86,3 +102,4 @@
 - 2026-12-02 14:36 — Urgences : bloc Police supprimé et première approche modale mise en place, puis remplacée par des accordéons.
 - 2026-12-02 14:55 — Urgences : fiches de premiers secours en accordéons accessibles, build et tests navigateur OK ; modifications en attente de validation utilisateur.
 - 2026-12-02 15:15 — Validation utilisateur et commit `17d22b8` sur `staging`.
+- 2026-12-02 15:24 — Clôture du projet v1.0 : application en production sur `main` ; dette npm et pistes d’amélioration documentées dans « Maintenance future ».
