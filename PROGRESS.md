@@ -29,9 +29,9 @@
 ## État actuel
 
 - **Dernière mise à jour** : 2026-12-02 15:15
-- **Statut global** : Accordéons Urgences validés — commit en cours
+- **Statut global** : Accordéons Urgences commités
 - **Branche** : `staging`
-- **Dernier commit connu** : `5f6833f fix: afficher les marqueurs et activer le recentrage de la carte`
+- **Dernier commit connu** : `17d22b8 feat: accordéons pour les premiers secours et suppression du bloc Police`
 - **Phase 1** : commitée — migration Google Maps vers Leaflet
 - **Phase 2** : bloquée — révocation Google (accès/API/key à clarifier ou rétablir avant reprise)
 - **Modification en cours** : aucune — validation utilisateur reçue
@@ -58,13 +58,12 @@
 - 2026-12-02 13:47 — Carte Leaflet fiabilisée : boucle de `<Marker>` avec `<Popup>` pour les pharmacies, repères et position utilisateur ; icônes PNG Leaflet pour hôpital/gare/zawiya ; `.user-pin` bleu ; anneau et `zIndexOffset` sur la pharmacie active ; recentrage conservé via `useImperativeHandle`. `npm run build` réussi. Tests navigateur dev/preview : 5 marqueurs, clic « Pharmacie Baol » et « Gare » déplace la carte, géolocalisation affiche le pin bleu, popup OK.
 - 2026-12-02 14:36 — Page Urgences : suppression du bloc « Services de secours d’urgence » (contenait uniquement Police Centrale), puis première approche avec boutons et modale, remplacée à 14:55 par des accordéons.
 - 2026-12-02 14:55 — Fiches de premiers secours transformées en accordéons : titres cliquables, chevron animé, `aria-expanded`/`aria-controls`, contenu replié avec transition `max-height`, une seule fiche ouverte à la fois. Tokens `--red`, `--red-dark`, `--red-light` conservés. `npm run build` réussi ; tests navigateur : bloc Police absent, 3 accordéons fermés par défaut, ouverture/fermeture, bascule entre fiches et contenu accessible OK.
-- 2026-12-02 15:15 — Validation utilisateur reçue ; modifications prêtes à être commitées sur `staging`.
+- 2026-12-02 15:15 — Validation utilisateur reçue ; commit `17d22b8 feat: accordéons pour les premiers secours et suppression du bloc Police` sur `staging`.
 
 ---
 
 ## 🕐 Prochaine action immédiate
 
-- Commiter les accordéons et la suppression du bloc Police sur `staging` (sans push).
 - Traiter la dette npm dans une tâche dédiée.
 - Ne pas démarrer la Phase 2 tant que le blocage lié à la révocation Google n'est pas levé.
 
@@ -86,3 +85,4 @@
 - 2026-12-02 13:47 — Correction carte : marqueurs, popups et recentrage fiabilisés et testés en dev et preview. Build OK ; modifications en attente de validation utilisateur.
 - 2026-12-02 14:36 — Urgences : bloc Police supprimé et première approche modale mise en place, puis remplacée par des accordéons.
 - 2026-12-02 14:55 — Urgences : fiches de premiers secours en accordéons accessibles, build et tests navigateur OK ; modifications en attente de validation utilisateur.
+- 2026-12-02 15:15 — Validation utilisateur et commit `17d22b8` sur `staging`.
