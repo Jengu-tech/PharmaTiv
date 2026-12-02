@@ -1,6 +1,9 @@
 :root {
   --green: #0f7b5f;
+  --green-dark: #005238;
   --green-light: #14906f;
+  --blue: #2563eb;
+  --white: #fff;
   --mint: #e3f4ec;
   --bg: #f3faf7;
   --border: #cfe6dd;
@@ -364,6 +367,20 @@ a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
   padding: 12px; border-radius: 20px; overflow: hidden; background: var(--bg);
 }
 .map-canvas { width: 100%; height: 100%; border-radius: 20px; overflow: hidden; }
+.map-pin { background: transparent; border: 0; }
+.map-pin span {
+  display: block; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--green); border: 3px solid var(--white);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.map-pin--active span { background: var(--green-dark); transform: scale(1.2); }
+.map-pin--landmark span { background: var(--amber); }
+.map-pin--user span { background: var(--blue); }
+.leaflet-control-attribution {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 9px;
+}
+.leaflet-control-attribution a { color: var(--green); }
 .map-placeholder {
   width: 100%; height: 100%; border-radius: 20px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
@@ -372,7 +389,7 @@ a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 }
 .map-placeholder strong { font-size: 14px; color: var(--ink); }
 .map-controls {
-  position: absolute; right: 24px; bottom: 24px; z-index: 1;
+  position: absolute; right: 24px; bottom: 44px; z-index: 500;
   display: flex; flex-direction: column; gap: 6px;
 }
 .map-controls button {
@@ -406,7 +423,7 @@ a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
   .map-header, .map-points { padding-left: 24px; padding-right: 24px; }
   .map-outside { margin-left: 24px; margin-right: 24px; }
   .map-status { margin-left: 24px; margin-right: 24px; }
-  .map-controls { right: 40px; bottom: 40px; flex-direction: row; }
+  .map-controls { right: 40px; bottom: 60px; flex-direction: row; }
 }
 @media (min-width: 1024px) {
   .screen { max-width: 800px; }

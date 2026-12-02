@@ -59,7 +59,7 @@
 - npm run build doit passer avant tout push
 - Vérifier les variables d'environnement Vercel avant de déployer
 - Ne pas déployer sur main sans avoir testé sur staging
-- Ne pas modifier les en-têtes de sécurité de `vercel.json` sans vérifier la compatibilité avec Google Maps et la carte
+- Ne pas modifier les en-têtes de sécurité de `vercel.json` sans vérifier la compatibilité avec Leaflet, OpenStreetMap et la carte
 - La CSP est actuellement en `Content-Security-Policy-Report-Only` ; ne la passer en mode bloquant qu'après validation en production
 
 ## 📚 Comment me répondre
@@ -71,7 +71,7 @@
 ## 🧩 Conventions du projet
 
 ### Stack et structure
-- React 19.3.1, Vite 8.4, `@vitejs/plugin-react` 6.3, `vite-plugin-pwa` 2.0, `@vis.gl/react-google-maps` 1.10.2
+- React 19.3.1, Vite 8.4, `@vitejs/plugin-react` 6.3, `vite-plugin-pwa` 2.0, `leaflet` 1.9.4, `react-leaflet` 5.0.0
 - `src/pages/` : pages principales (`Home`, `Urgences`, pages légales)
 - `src/components/` : composants réutilisables (`Header`, `Footer`, `MapCanvas`)
 - `src/hooks/` : hooks personnalisés (`usePharmacies`)
@@ -97,7 +97,7 @@
 - Textes d'interface en français ; le wolof doit rester validé avant publication
 
 ### Performance et PWA
-- La carte Google Maps doit rester chargée en lazy loading et montée seulement à l'entrée dans le viewport
+- La carte Leaflet doit rester chargée en lazy loading et montée seulement à l'entrée dans le viewport
 - Utiliser des images WebP avec dimensions explicites, `loading="lazy"` et `decoding="async"` quand pertinent
 - Limiter les polices Fontsource aux subsets réellement utilisés (latin)
 - Préserver le découpage Vite `react` / `maps` dans `manualChunks`
@@ -110,7 +110,7 @@
 - Pour un contrôle visuel : `npm run preview` (mobile 360 px, 390 px et paysage), après accord pour lancer un serveur
 
 ### Dette technique connue
-- Des couleurs hex restent présentes dans `src/styles.css`, `Header.jsx`, `MapCanvas.jsx` et `vite.config.js` ; toute nouvelle modification doit utiliser les variables CSS ou des constantes, et la tokenisation complète fera l'objet d'une tâche dédiée
+- Des couleurs hex restent présentes dans `src/styles.css`, `Header.jsx` et `vite.config.js` ; toute nouvelle modification doit utiliser les variables CSS ou des constantes, et la tokenisation complète fera l'objet d'une tâche dédiée
 - La source Supabase est préparée mais non active
 - La CSP est en mode `Report-Only` et doit être durcie après validation en production
-- La restriction de la clé Google Maps dans Google Cloud Console reste une action manuelle
+- La carte utilise Leaflet + OpenStreetMap sans clé API ; l'ancienne configuration Google Maps est conservée hors build dans `.env.disabled`, qui doit rester ignoré par Git

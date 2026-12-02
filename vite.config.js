@@ -12,7 +12,7 @@ export default defineConfig({
         manualChunks(id) {
           const path = id.replace(/\\/g, '/')
           if (!path.includes('node_modules')) return undefined
-          if (path.includes('@vis.gl') || path.includes('@googlemaps')) return 'maps'
+          if (path.includes('leaflet')) return 'maps'
           if (path.includes('/react/') || path.includes('/react-dom/') || path.includes('/scheduler/')) return 'react'
           return undefined
         },
