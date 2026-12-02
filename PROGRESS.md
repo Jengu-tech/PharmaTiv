@@ -29,10 +29,10 @@
 ## État actuel
 
 - **Dernière mise à jour** : 2026-12-02 13:19
-- **Statut global** : Phase 1 appliquée — contrôles de sécurité OK, en attente de contrôle visuel
+- **Statut global** : Phase 1 commitée — contrôle visuel en attente
 - **Branche** : `staging`
-- **Dernier commit connu** : `3975028 fix: ajuster l’espace entre l’accueil et la carte`
-- **Phase 1** : appliquée — migration Google Maps vers Leaflet, validée techniquement
+- **Dernier commit connu** : `4424bfc feat: migration Google Maps vers Leaflet (Phase 1)`
+- **Phase 1** : commitée — migration Google Maps vers Leaflet
 - **Phase 2** : bloquée — révocation Google (accès/API/key à clarifier ou rétablir avant reprise)
 - **Modification en cours** : aucune
 
@@ -54,13 +54,14 @@
 - 2026-12-02 13:09 — Commit `3975028 fix: ajuster l’espace entre l’accueil et la carte` sur `staging` après validation utilisateur.
 - 2026-12-02 13:14 — Phase 1 appliquée : `react-leaflet@5.0.0` + `leaflet@1.9.4` installés, `@vis.gl/react-google-maps` retiré, `MapCanvas` réécrit pour Leaflet/OpenStreetMap, icônes de carte en CSS avec `--green-dark`, `--blue` et `--white`, chunk `maps` ajusté. Sécurité : `.env` renommé `.env.disabled`, `.gitignore` renforcé, `.env.example` nettoyé. CSP `vercel.json` mise à jour pour OpenStreetMap et `AGENTS.md` aligné sur Leaflet. `npm run build` réussi ; plus aucune référence Google Maps dans `dist`. Modifications non commitées, en attente de validation.
 - 2026-12-02 13:19 — Contrôles finaux OK : `.env` restauré physiquement à la racine et ignoré par Git ; rebuild réussi ; grep `AIza` + `VITE_GOOGLE_MAPS_API_KEY` dans `dist/` = 0 résultat ; dette npm ajoutée dans `PROGRESS.md`. Phase 1 prête pour commit.
+- 2026-12-02 13:19 — Commit `4424bfc feat: migration Google Maps vers Leaflet (Phase 1)` sur `staging`.
 
 ---
 
 ## 🕐 Prochaine action immédiate
 
-- Commit Phase 1 sur `staging` avec le message : `feat: migration Google Maps vers Leaflet (Phase 1)`.
 - Contrôle visuel conseillé : `npm run preview` (360 px, 390 px, paysage) et vérification du chargement des tuiles OpenStreetMap.
+- Traiter la dette npm dans une tâche dédiée.
 - Ne pas démarrer la Phase 2 tant que le blocage lié à la révocation Google n'est pas levé.
 
 ---
@@ -77,4 +78,4 @@
 - 2026-12-02 12:22 — Création de `AGENTS.md` et mise à jour de `PROGRESS.md`. Règles permanentes et conventions du projet documentées et commitées sur `staging` (`9d4bcbe`).
 - 2026-12-02 12:35 — Ajustement UI de l’accueil (espace hero/carte, texte de transition, message neutre de chargement) et build réussi. Modifications validées puis commitées.
 - 2026-12-02 13:14 — Phase 1 appliquée : migration Leaflet, sécurité `.env.disabled`, variables CSS, CSP OpenStreetMap et build réussi. Modifications non commitées, en attente de validation.
-- 2026-12-02 13:19 — Contrôles finaux Phase 1 : `.env` restauré à la racine, grep `dist/` = 0, dette npm consignée. Commit à effectuer.
+- 2026-12-02 13:19 — Contrôles finaux Phase 1 : `.env` restauré à la racine, grep `dist/` = 0, dette npm consignée. Commit `4424bfc` effectué sur `staging`.
