@@ -28,10 +28,10 @@
 
 ## État actuel
 
-- **Dernière mise à jour** : 2026-12-02 12:15
-- **Statut global** : en attente de lancement
+- **Dernière mise à jour** : 2026-12-02 12:22
+- **Statut global** : prêt — en attente de lancement de la Phase 1
 - **Branche** : `staging`
-- **Dernier commit connu avant création** : `afcea67 Initial commit: Pharma Tiv PWA`
+- **Dernier commit connu** : `b1cf1ab chore: add PROGRESS.md tracking`
 - **Phase 1** : en attente de lancement — aucune modification lancée
 - **Phase 2** : bloquée — révocation Google (accès/API/key à clarifier ou rétablir avant reprise)
 - **Modification en cours** : aucune
@@ -48,12 +48,14 @@
 
 - 2026-12-02 12:15 — Création de `PROGRESS.md` à la racine du projet avec l'état initial : Phase 1 en attente de lancement, Phase 2 bloquée par la révocation Google.
 - 2026-12-02 12:15 — Vérification que `PROGRESS.md` n'est pas exclu par `.gitignore` ; le fichier est destiné à être commité sur Git.
+- 2026-12-02 12:22 — Création de `AGENTS.md` à la racine avec les règles permanentes fournies et les conventions du projet : stack, structure, données, UI/accessibilité, performance/PWA, validation et dette technique connue.
 
 ---
 
 ## 🕐 Prochaine action immédiate
 
-- Lancer la Phase 1 après confirmation de l'utilisateur.
+- Afficher le diff, puis commiter `AGENTS.md` et la mise à jour de `PROGRESS.md`.
+- Ensuite : lancer la Phase 1 après confirmation de l'utilisateur.
 - Ne pas démarrer la Phase 2 tant que le blocage lié à la révocation Google n'est pas levé.
 
 ---
@@ -61,3 +63,4 @@
 ## 📝 Historique des sessions
 
 - 2026-12-02 12:15 — Initialisation du suivi permanent : création et commit de `PROGRESS.md` sur `staging`. État enregistré : Phase 1 en attente de lancement ; Phase 2 bloquée par la révocation Google.
+- 2026-12-02 12:22 — Création de `AGENTS.md` et mise à jour de `PROGRESS.md`. Règles permanentes et conventions du projet documentées ; commit à effectuer sur `staging`.
