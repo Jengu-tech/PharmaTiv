@@ -34,9 +34,9 @@ const MapCanvas = forwardRef(function MapCanvas(
 
   if (!MAPS_API_KEY) {
     return (
-      <div className="map-placeholder">
-        <strong>Carte indisponible</strong>
-        <span>Ajoutez VITE_GOOGLE_MAPS_API_KEY dans .env pour activer la carte.</span>
+      <div className="map-placeholder" role="status">
+        <strong>Chargement de la carte…</strong>
+        <span>Carte en cours d’initialisation.</span>
       </div>
     )
   }

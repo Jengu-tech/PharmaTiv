@@ -215,6 +215,11 @@ export default function Home() {
 
       </main>
 
+      <section className="home-transition" aria-label="Bienvenue sur Pharma Tiv">
+        <p className="home-transition-title">Tivaouane, à portée de main</p>
+        <p className="home-transition-text">La garde et les urgences, réunies au même endroit.</p>
+      </section>
+
       <section className="map-section">
         <div className="map-card">
           <div className="map-header">

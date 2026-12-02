@@ -28,8 +28,8 @@
 
 ## État actuel
 
-- **Dernière mise à jour** : 2026-12-02 12:22
-- **Statut global** : prêt — en attente de lancement de la Phase 1
+- **Dernière mise à jour** : 2026-12-02 12:35
+- **Statut global** : en attente de validation — modifications UI non commitées
 - **Branche** : `staging`
 - **Dernier commit connu** : `9d4bcbe docs: ajouter les règles de travail du projet`
 - **Phase 1** : en attente de lancement — aucune modification lancée
@@ -50,11 +50,14 @@
 - 2026-12-02 12:15 — Vérification que `PROGRESS.md` n'est pas exclu par `.gitignore` ; le fichier est destiné à être commité sur Git.
 - 2026-12-02 12:22 — Création de `AGENTS.md` à la racine avec les règles permanentes fournies et les conventions du projet : stack, structure, données, UI/accessibilité, performance/PWA, validation et dette technique connue.
 - 2026-12-02 12:22 — Commit `9d4bcbe docs: ajouter les règles de travail du projet` sur `staging`, incluant `AGENTS.md` et la mise à jour de `PROGRESS.md`.
+- 2026-12-02 12:35 — Ajustement UI de l’accueil : suppression du padding bas du `body` et réduction du haut de `.map-section`, ajout du bloc centré `.home-transition` (« Tivaouane, à portée de main » + sous-texte), remplacement du message technique Google Maps par « Chargement de la carte… » / « Carte en cours d’initialisation. ». `npm run build` réussi.
 
 ---
 
 ## 🕐 Prochaine action immédiate
 
+- Montrer le diff et le code à l’utilisateur et attendre sa validation.
+- Après validation : commiter les modifications UI sur `staging`.
 - Lancer la Phase 1 après confirmation de l'utilisateur.
 - Ne pas démarrer la Phase 2 tant que le blocage lié à la révocation Google n'est pas levé.
 
@@ -64,3 +67,4 @@
 
 - 2026-12-02 12:15 — Initialisation du suivi permanent : création et commit de `PROGRESS.md` sur `staging`. État enregistré : Phase 1 en attente de lancement ; Phase 2 bloquée par la révocation Google.
 - 2026-12-02 12:22 — Création de `AGENTS.md` et mise à jour de `PROGRESS.md`. Règles permanentes et conventions du projet documentées et commitées sur `staging` (`9d4bcbe`).
+- 2026-12-02 12:35 — Ajustement UI de l’accueil (espace hero/carte, texte de transition, message neutre de chargement) et build réussi. Modifications non commitées, en attente de validation.
