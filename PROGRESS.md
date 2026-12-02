@@ -28,13 +28,13 @@
 
 ## État actuel
 
-- **Dernière mise à jour** : 2026-12-02 13:19
-- **Statut global** : Phase 1 commitée — contrôle visuel en attente
+- **Dernière mise à jour** : 2026-12-02 13:47
+- **Statut global** : Correction carte appliquée — en attente de validation
 - **Branche** : `staging`
-- **Dernier commit connu** : `4424bfc feat: migration Google Maps vers Leaflet (Phase 1)`
+- **Dernier commit connu** : `c245019 docs: enregistrer le commit de la Phase 1`
 - **Phase 1** : commitée — migration Google Maps vers Leaflet
 - **Phase 2** : bloquée — révocation Google (accès/API/key à clarifier ou rétablir avant reprise)
-- **Modification en cours** : aucune
+- **Modification en cours** : aucune — validation utilisateur en attente
 
 ---
 
@@ -55,12 +55,14 @@
 - 2026-12-02 13:14 — Phase 1 appliquée : `react-leaflet@5.0.0` + `leaflet@1.9.4` installés, `@vis.gl/react-google-maps` retiré, `MapCanvas` réécrit pour Leaflet/OpenStreetMap, icônes de carte en CSS avec `--green-dark`, `--blue` et `--white`, chunk `maps` ajusté. Sécurité : `.env` renommé `.env.disabled`, `.gitignore` renforcé, `.env.example` nettoyé. CSP `vercel.json` mise à jour pour OpenStreetMap et `AGENTS.md` aligné sur Leaflet. `npm run build` réussi ; plus aucune référence Google Maps dans `dist`. Modifications non commitées, en attente de validation.
 - 2026-12-02 13:19 — Contrôles finaux OK : `.env` restauré physiquement à la racine et ignoré par Git ; rebuild réussi ; grep `AIza` + `VITE_GOOGLE_MAPS_API_KEY` dans `dist/` = 0 résultat ; dette npm ajoutée dans `PROGRESS.md`. Phase 1 prête pour commit.
 - 2026-12-02 13:19 — Commit `4424bfc feat: migration Google Maps vers Leaflet (Phase 1)` sur `staging`.
+- 2026-12-02 13:47 — Carte Leaflet fiabilisée : boucle de `<Marker>` avec `<Popup>` pour les pharmacies, repères et position utilisateur ; icônes PNG Leaflet pour hôpital/gare/zawiya ; `.user-pin` bleu ; anneau et `zIndexOffset` sur la pharmacie active ; recentrage conservé via `useImperativeHandle`. `npm run build` réussi. Tests navigateur dev/preview : 5 marqueurs, clic « Pharmacie Baol » et « Gare » déplace la carte, géolocalisation affiche le pin bleu, popup OK.
 
 ---
 
 ## 🕐 Prochaine action immédiate
 
-- Contrôle visuel conseillé : `npm run preview` (360 px, 390 px, paysage) et vérification du chargement des tuiles OpenStreetMap.
+- Validation visuelle utilisateur (dev/preview) : pins visibles, popups au clic, boutons de recentrage et « Ma position ».
+- Après validation : commit sur `staging` (sans push).
 - Traiter la dette npm dans une tâche dédiée.
 - Ne pas démarrer la Phase 2 tant que le blocage lié à la révocation Google n'est pas levé.
 
@@ -79,3 +81,4 @@
 - 2026-12-02 12:35 — Ajustement UI de l’accueil (espace hero/carte, texte de transition, message neutre de chargement) et build réussi. Modifications validées puis commitées.
 - 2026-12-02 13:14 — Phase 1 appliquée : migration Leaflet, sécurité `.env.disabled`, variables CSS, CSP OpenStreetMap et build réussi. Modifications non commitées, en attente de validation.
 - 2026-12-02 13:19 — Contrôles finaux Phase 1 : `.env` restauré à la racine, grep `dist/` = 0, dette npm consignée. Commit `4424bfc` effectué sur `staging`.
+- 2026-12-02 13:47 — Correction carte : marqueurs, popups et recentrage fiabilisés et testés en dev et preview. Build OK ; modifications en attente de validation utilisateur.
